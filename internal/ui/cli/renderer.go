@@ -151,8 +151,15 @@ func (r *Renderer) RenderConfigValue(key string, value interface{}, source strin
 }
 
 func padRight(s string, length int) string {
-	if len(s) >= length {
+	if lipgloss.Width(s) >= length {
 		return s
 	}
-	return s + strings.Repeat(" ", length-len(s))
+	return s + strings.Repeat(" ", length-lipgloss.Width(s))
+}
+
+func padLeft(s string, length int) string {
+	if lipgloss.Width(s) >= length {
+		return s
+	}
+	return strings.Repeat(" ", length-lipgloss.Width(s)) + s
 }

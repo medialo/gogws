@@ -41,7 +41,7 @@ func (r *Renderer) RenderStatus(rootWorkspaceStatus, projectRepoStatus, children
 
 func (r *Renderer) renderStatusRepositoriesWorkspace(rootWorkspaceStatus, projectRepoStatus []*view.GitRepositoryStatusView, repoType string, onlyChanges bool) (string, *Summary) {
 	if len(projectRepoStatus) == 0 {
-		return "No workspace found in workspace", nil
+		return r.theme.SubtitleI.Render("No workspace found in workspace"), nil
 	}
 	var output strings.Builder
 
@@ -96,7 +96,7 @@ func (r *Renderer) renderStatusRepositoriesWorkspace(rootWorkspaceStatus, projec
 
 func (r *Renderer) renderStatusRepositoriesProject(projectRepoStatus []*view.GitRepositoryStatusView, repoType string, onlyChanges bool) (string, *Summary) {
 	if len(projectRepoStatus) == 0 {
-		return "No projects found in workspace", nil
+		return r.theme.SubtitleI.Render("No workspace found in workspace"), nil
 	}
 	var output strings.Builder
 

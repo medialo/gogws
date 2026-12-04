@@ -8,6 +8,8 @@ import (
 	"github.com/medialo/gogws/internal/view"
 )
 
+const minPadSpaceHeaderName = 20
+
 // renderRepository return the repository name rendered and a list of branches
 func (r *Renderer) renderRepository(repositoryStatusView *view.GitRepositoryStatusView, summary *Summary, onlyChanges bool) (string, []string) {
 	status := repositoryStatusView.GitStatus
@@ -92,7 +94,7 @@ func (r *Renderer) renderRepo(status *git.RepositoryStatus) (string, []string) {
 		icon = r.theme.Warning.Render(r.theme.Icons.Warning)
 	}
 
-	header := fmt.Sprintf("%s %s", icon, r.theme.Path.Render(status.Name()))
+	header := padRight(fmt.Sprintf("%s %s ", icon, r.theme.Path.Render(status.Name())), minPadSpaceHeaderName)
 
 	var workingTreeStatus []string
 	if status.Uncommitted > 0 {
@@ -103,15 +105,10 @@ func (r *Renderer) renderRepo(status *git.RepositoryStatus) (string, []string) {
 	}
 
 	if len(workingTreeStatus) > 0 {
-		padding := 40 - len(status.Path)
-		if padding < 2 {
-			padding = 2
-		}
-		header += strings.Repeat(" ", padding) + strings.Join(workingTreeStatus, ", ")
+		header += strings.Join(workingTreeStatus, ", ")
 	}
 
 	output.WriteString(header)
-	//output.WriteString("\n")
 
 	var branchesRendered []string
 	if len(status.Branches) > 0 {

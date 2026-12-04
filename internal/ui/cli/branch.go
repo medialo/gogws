@@ -9,8 +9,18 @@ import (
 	"github.com/samber/lo"
 )
 
+const minPadSpaceBranchName = 20
+const minPadSpaceUpstreamName = 15
+
 func (r *Renderer) renderBranches(branches []git.BranchStatus) []string {
 	var branchesRendered = make([]string, 0, len(branches))
+
+	var branchNameMaxLength, upstreamMaxLength int
+	for _, b := range branches {
+		branchNameMaxLength = max(branchNameMaxLength, len(b.Name))
+		upstreamMaxLength = max(upstreamMaxLength, len(b.Upstream))
+	}
+
 	for _, branch := range branches {
 		marker := lo.Ternary(branch.IsCurrent, "* ", "  ")
 
@@ -19,13 +29,13 @@ func (r *Renderer) renderBranches(branches []git.BranchStatus) []string {
 			nameStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("213")).Bold(true)
 		}
 
-		branchName := padRight(branch.Name, 20)
+		branchName := padRight(branch.Name, max(minPadSpaceBranchName, branchNameMaxLength))
 
 		var upstream string
 		if branch.Upstream != "" {
-			upstream = r.theme.Subtle.Render(padRight(branch.Upstream, 25))
+			upstream = r.theme.Subtle.Render(padRight(branch.Upstream, max(minPadSpaceUpstreamName, upstreamMaxLength)))
 		} else {
-			upstream = r.theme.Subtle.Render(padRight("(local)", 25))
+			upstream = r.theme.Subtle.Render(padRight("(local)", max(minPadSpaceUpstreamName, upstreamMaxLength)))
 		}
 
 		var syncStatus string
